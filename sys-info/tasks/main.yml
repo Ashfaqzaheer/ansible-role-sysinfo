@@ -1,0 +1,28 @@
+---
+  - name: check if motd package is installed
+    yum: 
+      name: update-motd
+      state: present
+    when: ansible_os_family == "Amazon"
+
+  - name: install motd package if not install
+    yum:
+      name: update-motd
+      state: present
+      update_cache: yes
+    when: ansible_os_family == "Amazon"
+
+  - name: get the system timezone
+    command: timedatectl show -p timezone --value
+    register: timezone_output
+    
+  - name: set timezone fact
+    set_fact:
+      timezone: "{{ timezone_output.stdout }}"
+
+  - name: Create a motd template file
+    template:
+      src: motd.j2
+      dest: /etc/motd
+      owner: root
+      group: root

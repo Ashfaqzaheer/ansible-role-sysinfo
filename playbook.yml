@@ -1,0 +1,8 @@
+---
+- name: Apply sys-info to Amazon linux 2
+  hosts: test
+  become: true
+  become_user: root
+
+  roles:
+    - sys-info  
